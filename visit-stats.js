@@ -59,19 +59,21 @@
     '.gs-panel.collapsed .gs-visit-footer{display:none}',
 
     /* ===== 折叠把手：缩小为半透明小按钮，弱化存在感 ===== */
+    /* 展开态：镜像翻转，圆角在左，直角边与侧边栏右缘重合 */
     'body .gs-collapse-handle{',
     '  width:20px;height:38px;',
     '  background:rgba(255,255,255,.55);',
     '  -webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%);',
     '  border:1px solid rgba(21,101,192,.18);',
-    '  border-radius:0 10px 10px 0;',
+    '  border-radius:10px 0 0 10px;',
     '  box-shadow:0 2px 8px rgba(13,71,161,.12);',
     '  color:#1565c0;',
-    '  left:calc(280px - 10px);',
+    '  left:260px;',
     '}',
     'body .gs-collapse-handle:hover{background:rgba(255,255,255,.88)}',
     'body .gs-collapse-handle svg{width:15px;height:15px}',
-    'body .gs-collapse-handle.collapsed{left:0}'
+    /* 收缩态：保持原有样式不变 */
+    'body .gs-collapse-handle.collapsed{left:0;border-radius:0 10px 10px 0}'
   ].join('\n');
 
   function build() {
