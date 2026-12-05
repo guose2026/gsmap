@@ -35,46 +35,55 @@
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
 
-  var ICON_EYE = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>';
-  var ICON_USER = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
-  var ICON_CLOCK = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>';
+  var ICON_EYE = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>';
+  var ICON_USER = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+  var ICON_CLOCK = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>';
 
   var CSS = [
-    '@media (min-width:769px){aside.gs-panel{position:relative}}',
-    'aside.gs-panel .gs-list-wrap{padding-bottom:126px}',
-    '.gs-visit-card{',
-    '  position:absolute;left:10px;right:10px;bottom:10px;z-index:6;',
-    '  padding:9px 12px;border-radius:12px;',
-    '  background:linear-gradient(180deg,rgba(247,251,255,.70) 0%,rgba(255,255,255,.93) 100%);',
-    '  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);',
-    '  border:1px solid rgba(21,101,192,.18);',
-    '  box-shadow:0 8px 22px rgba(13,71,161,.12),inset 0 1px 0 rgba(255,255,255,.75);',
+    /* ===== 侧边栏底部统计区：横线分隔，内联于面板底部 ===== */
+    '.gs-visit-footer{',
+    '  flex:none;',
+    '  border-top:1px solid #dde3ea;',
+    '  padding:10px 16px 12px;',
     '  display:flex;flex-direction:column;gap:5px;',
-    '  font-size:11.5px;line-height:1.5;color:#546274;',
-    '  pointer-events:none;user-select:none;',
-    '  transition:opacity .25s ease;',
+    '  font-size:11px;line-height:1.5;color:#6b7a8c;',
+    '  background:transparent;',
     '}',
     '.gs-visit-row{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}',
-    '.gs-visit-row svg{flex:none;color:#1565c0;opacity:.85}',
+    '.gs-visit-row svg{flex:none;color:#1565c0;opacity:.8}',
     '.gs-visit-label{color:#6b7a8c}',
-    '.gs-visit-num{font-weight:700;color:#0d47a1;font-size:13px;letter-spacing:.2px;font-variant-numeric:tabular-nums}',
+    '.gs-visit-num{font-weight:700;color:#0d47a1;font-size:12px;font-variant-numeric:tabular-nums}',
     '.gs-visit-time{color:#37474f;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}',
-    '.gs-visit-unit{color:#6b7a8c;margin-left:1px}',
-    '.gs-panel.collapsed .gs-visit-card{opacity:0}',
-    '@media (max-width:768px){.gs-visit-card{left:12px;right:12px;bottom:16px}}'
+    '.gs-visit-unit{color:#6b7a8c}',
+    '.gs-visit-dot{color:#c3ccd6;margin:0 2px}',
+    '.gs-panel.collapsed .gs-visit-footer{display:none}',
+
+    /* ===== 折叠把手：缩小为半透明小按钮，弱化存在感 ===== */
+    'body .gs-collapse-handle{',
+    '  width:20px;height:38px;',
+    '  background:rgba(255,255,255,.55);',
+    '  -webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%);',
+    '  border:1px solid rgba(21,101,192,.18);',
+    '  border-radius:0 10px 10px 0;',
+    '  box-shadow:0 2px 8px rgba(13,71,161,.12);',
+    '  color:#1565c0;',
+    '  left:calc(280px - 10px);',
+    '}',
+    'body .gs-collapse-handle:hover{background:rgba(255,255,255,.88)}',
+    'body .gs-collapse-handle svg{width:15px;height:15px}',
+    'body .gs-collapse-handle.collapsed{left:0}'
   ].join('\n');
 
   function build() {
-    var card = document.createElement('div');
-    card.className = 'gs-visit-card';
-    card.setAttribute('aria-label', '访问统计');
-    card.title = '累计访问与独立访客为全站统计；上次访问为当前浏览器上次打开时间';
-    card.innerHTML =
+    var footer = document.createElement('div');
+    footer.className = 'gs-visit-footer';
+    footer.setAttribute('aria-label', '访问统计');
+    footer.title = '累计访问与独立访客为全站统计；上次访问为当前浏览器上次打开时间';
+    footer.innerHTML =
       '<div class="gs-visit-row">' + ICON_EYE +
         '<span class="gs-visit-label">累计访问</span>' +
         '<span class="gs-visit-num" data-k="pv">' + num(localCount) + '</span><span class="gs-visit-unit">次</span>' +
-      '</div>' +
-      '<div class="gs-visit-row">' + ICON_USER +
+        '<span class="gs-visit-dot">·</span>' + ICON_USER +
         '<span class="gs-visit-label">独立访客</span>' +
         '<span class="gs-visit-num" data-k="uv">—</span><span class="gs-visit-unit">人</span>' +
       '</div>' +
@@ -82,13 +91,13 @@
         '<span class="gs-visit-label">上次访问</span>' +
         '<span class="gs-visit-time" title="当前浏览器上一次打开本页的时间">' + fmt(prevLast) + '</span>' +
       '</div>';
-    return card;
+    return footer;
   }
 
   function ensure() {
     var panel = document.querySelector('.gs-panel');
     if (!panel) return false;
-    if (panel.querySelector('.gs-visit-card')) return true;
+    if (panel.querySelector('.gs-visit-footer')) return true;
     panel.appendChild(build());
     return true;
   }
@@ -106,20 +115,20 @@
   function renderCounters(data) {
     if (!data) return;
     lastData = data;
-    var card = document.querySelector('.gs-visit-card');
-    if (!card) return;
-    var pv = card.querySelector('[data-k="pv"]');
-    var uv = card.querySelector('[data-k="uv"]');
+    var footer = document.querySelector('.gs-visit-footer');
+    if (!footer) return;
+    var pv = footer.querySelector('[data-k="pv"]');
+    var uv = footer.querySelector('[data-k="uv"]');
     if (pv && data.pv != null) pv.textContent = num(data.pv);
     if (uv && data.uv != null) uv.textContent = num(data.uv);
   }
 
   function markFallback() {
-    var card = document.querySelector('.gs-visit-card');
-    if (!card) return;
-    var label = card.querySelector('.gs-visit-label');
+    var footer = document.querySelector('.gs-visit-footer');
+    if (!footer) return;
+    var label = footer.querySelector('.gs-visit-label');
     if (label) label.textContent = '本机访问';
-    card.title = '全站统计服务暂不可用，当前显示本机累计访问次数';
+    footer.title = '全站统计服务暂不可用，当前显示本机累计访问次数';
   }
 
   function loadCounters() {
@@ -127,7 +136,6 @@
     if (host === 'localhost' || host === '127.0.0.1' || host === '') return; // 本地预览不计数
     var url = location.origin + location.pathname;
     if (!/\/$/.test(url)) {
-      // 统一到目录形式，避免路径末尾斜杠造成重复统计
       if (!/\.[a-z0-9]+$/i.test(url)) url += '/';
     }
     try {
@@ -162,7 +170,7 @@
 
   // React 重渲染后若节点被移除，自动补回
   new MutationObserver(function () {
-    if (!document.querySelector('.gs-visit-card')) {
+    if (!document.querySelector('.gs-visit-footer')) {
       ensure();
       renderCounters(lastData);
     }
